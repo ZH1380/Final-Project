@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>Final Project · 图文检索</title>
+  <style>
+    body { font-family: "Microsoft YaHei", sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { margin-bottom: .3rem; }
+    .sub { color: #666; margin-top: 0; }
+    form { margin: 1rem 0; padding: .8rem; border: 1px solid #ddd; border-radius: 6px; }
+    input[type="text"] { width: 280px; padding: 6px; }
+    button { padding: 6px 14px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 6px; vertical-align: top; }
+    th { background: #f4f6f8; }
+    img.result { width: 160px; }
+    img.query { width: 220px; border: 1px solid #ddd; }
+    img.chart { width: 720px; margin-top: 1.2rem; }
+    .score { font-variant-numeric: tabular-nums; }
+    .error { color: #c0392b; }
+  </style>
+</head>
+<body>
+  <h1>图文检索</h1>
+  <p class="sub">输入文字检索图片，或上传图片检索文字。</p>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="/search/text">
+    <input type="text" name="query" value="{{ query or '' }}" placeholder="例如 a panda" required>
+    <button type="submit">文搜图</button>
+  </form>
+
+  <form method="post" action="/search/image" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <button type="submit">图搜文</button>
+  </form>
+
+  {% if query_image %}
+    <h2>查询图片</h2>
+    <img class="query" src="{{ query_image }}" alt="uploaded query">
+  {% endif %}
+
+  {% if results %}
+    <h2>{{ "文搜图" if mode == "text" else "图搜文" }}结果</h2>
+    <table>
+      <tr>
+        <th>行号</th>
+        <th>分数</th>
+        <th>{{ "图片" if mode == "text" else "文本" }}</th>
+      </tr>
+      {% for r in results %}
+      <tr>
+        <td>{{ r.row }}</td>
+        <td class="score">{{ "%.3f"|format(r.score) }}</td>
+        <td>
+          {% if mode == "text" %}
+            <img class="result" src="/images/{{ r.img }}" alt="{{ r.img }}"><br>
+            {{ r.text }}
+          {% else %}
+            {{ r.text }}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    {% if chart %}
+      <h3>分数分布</h3>
+      <img class="chart" src="{{ chart }}" alt="score chart">
+    {% endif %}
+  {% endif %}
+</body>
+</html>
