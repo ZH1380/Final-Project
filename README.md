@@ -1,4 +1,4 @@
-# 网页检索运行说明（本实验新增）
+# 网页检索运行说明
 
 > GitHub 仓库说明：本仓库只包含本人实现/修改的代码文件。`helpers.py`、`preprocess_image.py`、`preprocess_text.py`、`test.py`、`demo_data/`、`openclip.npz` 为课程提供，未放入本仓库；完整运行时请把这些文件放到同一目录。
 
@@ -7,8 +7,6 @@
 - `app.py`：FastAPI 网页入口，启动时加载模型并编码 `demo_data` 的十条记录；
 - `chart.py`：用 Matplotlib 画分数柱状图；
 - `templates/index.html`：网页模板。
-
-按本次作业要求没有创建 `build_db.py`，也没有 `gallery/` 目录。`app.py` 启动时会把 `demo_data/cases.json` 里的十条图文批量编码，图像/文本特征保存在内存中，之后查询直接复用。
 
 ## 安装依赖
 
@@ -19,8 +17,6 @@ python -m pip install -r requirements.txt
 ## 环境
 
 Python 3.9 或更新版本；无需 GPU，无需联网。需要保留本目录中的 `openclip.npz` 和 `demo_data/`，否则模型或演示数据无法加载。
-
-**GitHub 说明**：`openclip.npz` 约 584 MB，超过 GitHub 普通仓库上传限制，因此轻量代码包中没有它；本地运行时请从课程原始 `project4-学生版.zip` 解压后把 `openclip.npz` 放回本目录。根目录 `data.csv`（约 22 MB）仅用于保留完整数据来源，也不需要上传 GitHub。
 
 ## 检查模型
 
